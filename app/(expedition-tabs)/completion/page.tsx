@@ -175,7 +175,7 @@ function CompletionPageContent() {
 
       <div className="grid gap-3 sm:grid-cols-[1fr_auto]">
         <div className="flex items-center gap-4 rounded-xl border border-gray-200 bg-white p-4 shadow-sm">
-          <div className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-amber-50 text-amber-700">
+          <div className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-gray-100 text-gray-600">
             <Anchor className="h-5 w-5" />
           </div>
           {recipient ? (
@@ -199,9 +199,9 @@ function CompletionPageContent() {
           )}
         </div>
         <div className="flex items-center gap-4 rounded-xl border border-gray-200 bg-white px-5 py-4 text-sm shadow-sm">
-          <span><span className="font-semibold text-green-700">{passed}</span> passed</span>
-          <span><span className="font-semibold text-red-700">{notPassed}</span> not passed</span>
-          <span><span className="font-semibold text-gray-700">{undecided}</span> undecided</span>
+          <span><span className="font-semibold text-gray-900">{passed}</span> passed</span>
+          <span><span className="font-semibold text-gray-900">{notPassed}</span> not passed</span>
+          <span><span className="font-semibold text-gray-900">{undecided}</span> undecided</span>
         </div>
       </div>
 
@@ -231,7 +231,7 @@ function CompletionPageContent() {
                 const busy = saving === row.studentId
                 const disabled = busy || !row.assignmentId
                 return (
-                  <TableRow key={row.studentId} className={cn(row.award && row.completion === "passed" && "bg-amber-50/40")}>
+                  <TableRow key={row.studentId} className={cn(row.award && row.completion === "passed" && "bg-gray-50/70")}>
                     <TableCell className="px-3 py-2.5 sm:px-6">
                       <div className="flex items-center gap-3">
                         <Avatar className="h-8 w-8">
@@ -256,11 +256,11 @@ function CompletionPageContent() {
                           className={cn(
                             "inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-md px-3 text-sm font-medium transition disabled:cursor-not-allowed disabled:opacity-50",
                             row.completion === "passed"
-                              ? "bg-green-600 text-white shadow-sm"
-                              : "text-gray-600 hover:bg-white",
+                              ? "bg-white text-gray-900 shadow-sm"
+                              : "text-gray-500 hover:text-gray-900",
                           )}
                         >
-                          <Check className="h-4 w-4" /> Passed
+                          <Check className={cn("h-4 w-4", row.completion === "passed" && "text-green-600")} /> Passed
                         </button>
                         <button
                           type="button"
@@ -269,11 +269,11 @@ function CompletionPageContent() {
                           className={cn(
                             "inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-md px-3 text-sm font-medium transition disabled:cursor-not-allowed disabled:opacity-50",
                             row.completion === "not_passed"
-                              ? "bg-red-600 text-white shadow-sm"
-                              : "text-gray-600 hover:bg-white",
+                              ? "bg-white text-gray-900 shadow-sm"
+                              : "text-gray-500 hover:text-gray-900",
                           )}
                         >
-                          <X className="h-4 w-4" /> Not passed
+                          <X className={cn("h-4 w-4", row.completion === "not_passed" && "text-red-600")} /> Not passed
                         </button>
                       </div>
                     </TableCell>
@@ -284,9 +284,9 @@ function CompletionPageContent() {
                         title={row.completion !== "passed" ? "Only a student who passed can receive the award" : undefined}
                         onClick={() => setAward(row)}
                         className={cn(
-                          "inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-md border px-3 text-sm font-medium transition disabled:cursor-not-allowed disabled:opacity-40",
+                          "inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-md border px-3 text-sm font-medium transition disabled:cursor-not-allowed disabled:opacity-30",
                           row.award && row.completion === "passed"
-                            ? "border-amber-500 bg-amber-500 text-white shadow-sm"
+                            ? "border-gray-900 bg-gray-900 text-white"
                             : "border-gray-200 bg-white text-gray-600 hover:bg-gray-50",
                         )}
                       >

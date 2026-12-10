@@ -21,6 +21,7 @@ const TAB_ROUTES: Array<[RegExp, ExpeditionPage]> = [
   [/^\/discipline/, "discipline"],
   [/^\/applications/, "applications"],
   [/^\/awards/, "awards"],
+  [/^\/completion/, "completion"],
   [/^\/grades/, "grades"],
 ]
 

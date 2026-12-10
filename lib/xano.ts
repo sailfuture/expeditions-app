@@ -690,6 +690,9 @@ export async function updateExpeditionAssignment(id: number, data: {
   laptop?: string | null
   bunk?: string | null
   isArchived?: boolean
+  /** "passed", "not_passed", or "" while undecided (the Completion tab). */
+  completion?: string
+  whatever_it_takes_award?: boolean
 }) {
   return xanoFetch<any>(`/expedition_student_assignments/${id}`, {
     method: "PATCH",

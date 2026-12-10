@@ -13,7 +13,7 @@ import {
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb"
 import {
-  Home, Map, Route, ClipboardList, Users, Eye, PlusCircle, FileText, AlertTriangle, ClipboardCheck, IdCard, Trophy, BookMarked, ChevronLeft,
+  Home, Map, Route, ClipboardList, Users, Eye, PlusCircle, FileText, AlertTriangle, ClipboardCheck, IdCard, Trophy, Medal, BookMarked, ChevronLeft,
   type LucideIcon,
 } from "lucide-react"
 import { cn, clampDateToExpeditionRange } from "@/lib/utils"
@@ -34,6 +34,7 @@ export type ExpeditionPage =
   | "applications"
   | "passport-manifest"
   | "awards"
+  | "completion"
   | "grades"
   // The post-login home dashboard (/home): shows the header for the active
   // expedition but is not one of the tabs, so no tab is highlighted.
@@ -58,6 +59,7 @@ const PAGE_TITLES: Record<ExpeditionPage, string> = {
   "applications": "Applications",
   "passport-manifest": "Manifest",
   "awards": "Awards",
+  "completion": "Completion",
   "grades": "Grades",
   "dashboard": "Dashboard",
 }
@@ -82,6 +84,7 @@ const TABS: TabDef[] = [
   { page: "applications", label: "Apps", icon: ClipboardCheck, href: (id) => `/applications?expedition=${id}` },
   { page: "passport-manifest", label: "Manifest", icon: IdCard, href: (id) => `/expedition/${id}/passport-manifest` },
   { page: "awards", label: "Awards", icon: Trophy, href: (id) => `/awards?expedition=${id}` },
+  { page: "completion", label: "Completion", icon: Medal, href: (id) => `/completion?expedition=${id}` },
   { page: "grades", label: "Grades", icon: BookMarked, href: (id) => `/grades?expedition=${id}` },
 ]
 

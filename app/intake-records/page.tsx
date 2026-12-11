@@ -28,6 +28,7 @@ import {
   PopoverTrigger,
 } from "@/components/ui/popover"
 import { cn } from "@/lib/utils"
+import { INTAKE_FORM_URL } from "@/lib/expeditions-site"
 import {
   Dialog,
   DialogContent,
@@ -269,9 +270,11 @@ export default function IntakeRecordsPage() {
                 All student intake form submissions
               </p>
             </div>
-            <Button variant="outline" onClick={() => router.push("/intake")} className="cursor-pointer bg-white">
-              <FileText className="h-4 w-4 mr-2" />
-              New Intake Form
+            <Button variant="outline" asChild className="cursor-pointer bg-white">
+              <a href={INTAKE_FORM_URL} target="_blank" rel="noopener noreferrer">
+                <FileText className="h-4 w-4 mr-2" />
+                New Intake Form
+              </a>
             </Button>
           </div>
         </div>

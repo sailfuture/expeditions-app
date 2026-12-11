@@ -3,6 +3,15 @@ const nextConfig = {
   typescript: {
     ignoreBuildErrors: true,
   },
+  // The crew job application and the family intake form are pages of the expeditions site now
+  // (lib/expeditions-site.ts). Links to this app's old forms are forwarded there; a link's
+  // ?expedition=<id> goes with it.
+  async redirects() {
+    return [
+      { source: "/apply", destination: "https://www.witexpeditions.org/expedition-job-application", permanent: false },
+      { source: "/intake", destination: "https://www.witexpeditions.org/expedition-intake", permanent: false },
+    ]
+  },
   images: {
     // Recipe and record photos live in Xano's file vault as ~1 MB PNGs. Vercel's image
     // optimizer resizes them to the rendered size and serves WebP/AVIF, so a 48 px

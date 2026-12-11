@@ -15,6 +15,7 @@ import {
 } from "@/components/ui/table"
 import { Skeleton } from "@/components/ui/skeleton"
 import { useExpeditions } from "@/lib/hooks/use-expeditions"
+import { jobApplicationUrl } from "@/lib/expeditions-site"
 import { Download, Eye, Link2 } from "lucide-react"
 import { toast } from "sonner"
 import { Button } from "@/components/ui/button"
@@ -77,6 +78,13 @@ async function generateApplicationPDF(application: any) {
   doc.setFont("helvetica", "bold")
   doc.text("Crew Application", 14, y)
   y += 10
+
+  // Applicant: applications sent before the form asked for a name carry none
+  if (application.student_name) {
+    doc.setFontSize(12)
+    doc.text(application.student_name, 14, y)
+    y += 8
+  }
   
   // Submitted date
   doc.setFontSize(10)
@@ -124,7 +132,10 @@ async function generateApplicationPDF(application: any) {
   }
   
   // Save
-  const fileName = `Application_${application.id}_${formatDate(application.created_at).replace(/,?\s+/g, '_')}.pdf`
+  const who = application.student_name
+    ? application.student_name.trim().replace(/[\\/:*?"<>|\s]+/g, "_")
+    : application.id
+  const fileName = `Application_${who}_${formatDate(application.created_at).replace(/,?\s+/g, '_')}.pdf`
   doc.save(fileName)
 }
 
@@ -163,7 +174,8 @@ function ApplicationsContent() {
 
   const handleCopyApplyLink = async () => {
     if (!displayExpedition) return
-    const url = `${window.location.origin}/apply?expedition=${displayExpedition.id}`
+    // The form is a page of the expeditions site; ?expedition files the answers under this expedition.
+    const url = jobApplicationUrl(displayExpedition.id)
     try {
       await navigator.clipboard.writeText(url)
       toast.success("Application link copied")
@@ -218,6 +230,7 @@ function ApplicationsContent() {
           <Table className="table-fixed w-full">
             <TableHeader>
               <TableRow className="border-b bg-gray-50/30 hover:bg-gray-50/30">
+                <TableHead className="h-10 px-4 text-xs font-semibold text-gray-600" style={{ width: "180px" }}>Applicant</TableHead>
                 <TableHead className="h-10 px-4 text-xs font-semibold text-gray-600" style={{ width: "80px" }}>Submitted</TableHead>
                 <TableHead className="h-10 px-4 text-xs font-semibold text-gray-600" style={{ width: "120px" }}>1st Choice</TableHead>
                 <TableHead className="h-10 px-4 text-xs font-semibold text-gray-600" style={{ width: "120px" }}>2nd Choice</TableHead>
@@ -230,6 +243,7 @@ function ApplicationsContent() {
               {isLoadingList ? (
                 Array.from({ length: 3 }).map((_, i) => (
                   <TableRow key={i} className="border-b last:border-0">
+                    <TableCell className="h-14 px-4"><Skeleton className="h-4 w-28" /></TableCell>
                     <TableCell className="h-14 px-4"><Skeleton className="h-4 w-12" /></TableCell>
                     <TableCell className="h-14 px-4"><Skeleton className="h-4 w-20" /></TableCell>
                     <TableCell className="h-14 px-4"><Skeleton className="h-4 w-20" /></TableCell>
@@ -240,7 +254,7 @@ function ApplicationsContent() {
                 ))
               ) : sortedApplications.length === 0 ? (
                 <TableRow>
-                  <TableCell colSpan={6} className="text-center py-12 text-muted-foreground">
+                  <TableCell colSpan={7} className="text-center py-12 text-muted-foreground">
                     No applications submitted for this expedition yet
                   </TableCell>
                 </TableRow>
@@ -251,10 +265,13 @@ function ApplicationsContent() {
                     className="border-b last:border-0 transition-colors hover:bg-gray-50/50 cursor-pointer"
                     onClick={() => handleOpenView(application)}
                   >
+                    <TableCell className="h-14 px-4 text-sm font-medium text-gray-900 truncate" title={application.student_name || undefined}>
+                      {application.student_name || <span className="font-normal text-gray-400">—</span>}
+                    </TableCell>
                     <TableCell className="h-14 px-4 text-sm text-gray-500">
                       {formatRelativeTime(application.created_at)}
                     </TableCell>
-                    <TableCell className="h-14 px-4 text-sm font-medium text-gray-900">
+                    <TableCell className="h-14 px-4 text-sm text-gray-700">
                       {application.firstChoiceDepartment || "—"}
                     </TableCell>
                     <TableCell className="h-14 px-4 text-sm text-gray-700">
@@ -328,6 +345,14 @@ function ApplicationsContent() {
           
           {selectedApplication && (
             <div className="flex-1 overflow-y-auto py-4 space-y-6">
+              {/* Applicant: applications sent before the form asked for a name carry none */}
+              {selectedApplication.student_name && (
+                <div>
+                  <p className="text-xs font-medium text-gray-500 uppercase tracking-wide mb-1">Applicant</p>
+                  <p className="text-sm font-medium text-gray-900">{selectedApplication.student_name}</p>
+                </div>
+              )}
+
               {/* Department Choices */}
               <div className="grid grid-cols-2 gap-4">
                 <div>

@@ -26,6 +26,7 @@ import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 import { useExpeditionContext } from "@/lib/contexts/expedition-context"
 import { useCurrentUser } from "@/lib/contexts/user-context"
+import { INTAKE_FORM_URL } from "@/lib/expeditions-site"
 
 export function Navbar() {
   const pathname = usePathname()
@@ -101,7 +102,7 @@ export function Navbar() {
   const defaultDate = getDefaultDate()
 
   // Hide navbar on public pages and login page - MUST be after all hooks
-  if (pathname === "/intake" || pathname === "/apply" || pathname === "/login" || pathname.startsWith("/tv") || pathname.startsWith("/public")) {
+  if (pathname === "/login" || pathname.startsWith("/tv") || pathname.startsWith("/public")) {
     return null
   }
 
@@ -199,11 +200,11 @@ export function Navbar() {
                           </DropdownMenuItem>
                         </Link>
                         <div className="h-px bg-gray-200 my-1" />
-                        <Link href="/intake">
+                        <a href={INTAKE_FORM_URL} target="_blank" rel="noopener noreferrer">
                           <DropdownMenuItem className="cursor-pointer whitespace-nowrap">
                             Intake Form
                           </DropdownMenuItem>
-                        </Link>
+                        </a>
                       </DropdownMenuContent>
                     </DropdownMenu>
                   </NavigationMenuItem>
@@ -423,13 +424,16 @@ export function Navbar() {
                       <ClipboardList className="h-4 w-4 text-muted-foreground" />
                       Intake Records
                     </Link>
-                    <Link
-                      href="/intake"
+                    <a
+                      href={INTAKE_FORM_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
                       className="flex items-center gap-3 px-4 py-2.5 text-sm hover:bg-accent transition-colors"
                     >
                       <FileText className="h-4 w-4 text-muted-foreground" />
                       Intake Form
-                    </Link>
+                      <ExternalLink className="h-3 w-3 text-muted-foreground ml-auto" />
+                    </a>
                     
                     <div className="px-4 py-2 mt-2">
                       <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">Public Pages</p>

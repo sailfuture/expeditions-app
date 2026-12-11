@@ -4,7 +4,9 @@ import { NextResponse } from "next/server"
 // Routes that don't require authentication
 // /api/xano checks the staff session itself: the public pages call it too.
 // Browsers fetch the web app manifest without cookies, so it must be public too.
-const publicRoutes = ["/login", "/public", "/api/auth", "/api/xano", "/tv", "/apply", "/intake", "/manifest.webmanifest"]
+// The old /apply and /intake forms are gone: next.config.mjs forwards those two addresses to the
+// expeditions site before a request gets here.
+const publicRoutes = ["/login", "/public", "/api/auth", "/api/xano", "/tv", "/manifest.webmanifest"]
 
 export default auth((req) => {
   const { pathname } = req.nextUrl

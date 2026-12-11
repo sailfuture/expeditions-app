@@ -1033,7 +1033,11 @@ function StudentsPageContent() {
                   >
                     <div className="flex items-center justify-between">
                       <div>
-                        <p className="text-sm font-medium text-gray-900">
+                        {/* The applicant's name when the application carries one (the form asks for it since December 2026) */}
+                        {application.student_name && (
+                          <p className="text-sm font-semibold text-gray-900">{application.student_name}</p>
+                        )}
+                        <p className={application.student_name ? "text-xs text-gray-700 mt-0.5" : "text-sm font-medium text-gray-900"}>
                           {application.firstChoiceDepartment || "No department"} / {application.secondChoiceDepartment || "—"}
                         </p>
                         <p className="text-xs text-gray-500 mt-0.5 line-clamp-1">

@@ -4,7 +4,7 @@ import { XANO_DIRECT_URL, XANO_KEY_HEADER } from "@/lib/xano-config"
 
 // The browser's way to Xano (see lib/xano-config.ts). Xano only answers calls that carry the app's
 // key, which lives here on the server. Signed-in staff may call anything. Without a staff session
-// only what the public pages (/public/*, /apply, /intake, /tv) need goes through, and personal
+// only what the public pages (/public/*, /tv) need goes through, and personal
 // fields are taken out of what comes back.
 
 export const dynamic = "force-dynamic"
@@ -38,12 +38,11 @@ const PUBLIC_READS: RegExp[] = [
   /^schoolterms$/,
 ]
 
-/** Forms a visitor without an account may send: the application, family intake and passage log. */
-const PUBLIC_WRITES = new Set([
-  "POST expedition_student_applications",
-  "POST expeditions_student_information",
-  "POST expedition_passage_logs",
-])
+/**
+ * The one form a visitor without an account may send: the passage log. The crew job application
+ * and the family intake form are on the expeditions site, which saves them with the key itself.
+ */
+const PUBLIC_WRITES = new Set(["POST expedition_passage_logs"])
 
 /** Never sent to a visitor without a staff session, whichever endpoint they come from. */
 const PRIVATE_FIELDS = new Set([
